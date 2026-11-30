@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#090d18" />
+  <title>GameVault | Catálogo de videojuegos</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <a class="brand" href="#"><span class="brand-mark">G</span><span>GAME<span class="accent">VAULT</span></span></a>
+      <span class="topbar-label">CATÁLOGO DE VIDEOJUEGOS</span>
+    </header>
+
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">TU COLECCIÓN, EN UN SOLO LUGAR</p>
+        <h1>Explora tu<br><span class="accent">universo gamer.</span></h1>
+        <p class="hero-description">Administra tus videojuegos, organiza tus géneros y consulta cuáles están disponibles.</p>
+      </div>
+      <div class="hero-art" aria-hidden="true"><div class="orb orb-one"></div><div class="orb orb-two"></div><div class="controller">⌁</div><span class="art-tag">PLAY / COLLECT / REPEAT</span></div>
+    </section>
+
+    <section class="content-grid">
+      <aside class="panel form-panel">
+        <div class="section-heading"><div><p class="eyebrow">ADMINISTRACIÓN</p><h2 id="form-heading">Añadir videojuego</h2></div><span class="heading-icon">＋</span></div>
+        <form id="game-form">
+          <input type="hidden" id="game-id" />
+          <label for="title-input">Título del videojuego</label>
+          <input id="title-input" name="titulo" type="text" placeholder="Ej. The Last of Us Part II" maxlength="120" required />
+
+          <label for="description-input">Descripción</label>
+          <textarea id="description-input" name="descripcion" placeholder="Una breve descripción del videojuego..." maxlength="700" rows="4" required></textarea>
+
+          <label for="genre-input">Género</label>
+          <select id="genre-input" name="genero" required>
+            <option value="" disabled selected>Selecciona un género</option>
+            <option>Acción</option><option>Aventura</option><option>RPG</option><option>Deportes</option><option>Disparos</option><option>Carreras</option><option>Plataformas</option><option>Terror</option><option>Estrategia</option><option>Simulación</option><option>Otro</option>
+          </select>
+
+          <label for="available-input">Disponibilidad</label>
+          <select id="available-input" name="disponible" required>
+            <option value="true">Disponible</option>
+            <option value="false">No disponible</option>
+          </select>
+
+          <div class="form-actions">
+            <button class="btn btn-primary" type="submit" id="submit-btn">Guardar videojuego <span>↗</span></button>
+            <button class="btn btn-ghost" type="button" id="cancel-edit" hidden>Cancelar edición</button>
+          </div>
+        </form>
+        <p class="form-note"><span class="required-dot"></span> Todos los campos son obligatorios.</p>
+      </aside>
+
+      <section class="catalog-panel">
+        <div class="catalog-heading">
+          <div><p class="eyebrow">BIBLIOTECA</p><h2>Videojuegos <span class="total-count" id="game-count">0</span></h2></div>
+          <div class="catalog-tools"><input id="search-input" type="search" placeholder="Buscar título..." aria-label="Buscar videojuego"/><select id="filter-input" aria-label="Filtrar disponibilidad"><option value="all">Todos</option><option value="available">Disponibles</option><option value="unavailable">No disponibles</option></select></div>
+        </div>
+        <div id="status" class="status" role="status" aria-live="polite" hidden></div>
+        <div id="game-list" class="game-list"></div>
+        <div id="empty-message" class="empty-state" hidden><div class="empty-icon">▱</div><h3>Tu biblioteca está vacía</h3><p>Agrega tu primer videojuego usando el formulario.</p></div>
+      </section>
+    </section>
+    <footer>GAMEVAULT <span>·</span> GESTIÓN DE VIDEOJUEGOS</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
